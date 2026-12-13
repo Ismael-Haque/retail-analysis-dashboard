@@ -81,7 +81,11 @@ def execute_plan(plan: dict, filters: dict | None = None):
         fig = px_scatter(result, dimension, plan["title"])
     else:
         fig = px_bar(result, dimension, plan["title"])
-    return {"plan": plan, "figure": fig.to_dict(), "table": result.to_dict("records")}
+    return {
+        "plan": plan,
+        "figure": json.loads(fig.to_json()),
+        "table": json.loads(result.to_json(orient="records"))
+    }
 
 def px_bar(df, x, title):
     import plotly.express as px
